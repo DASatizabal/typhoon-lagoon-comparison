@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typhoon Lagoon Cost Comparison</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#121a2b;
+      --panel-2:#172033;
+      --muted:#92a0b8;
+      --text:#eef4ff;
+      --line:rgba(255,255,255,.12);
+      --accent:#7dd3fc;
+      --accent-2:#c4b5fd;
+      --green:#bbf7d0;
+      --green-text:#052e16;
+      --pink:#fbcfe8;
+      --pink-text:#500724;
+      --yellow:#fde68a;
+      --yellow-text:#422006;
+      --card-shadow: 0 24px 70px rgba(0,0,0,.36);
+      --radius: 24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(125,211,252,.26), transparent 32rem),
+        radial-gradient(circle at top right, rgba(196,181,253,.23), transparent 34rem),
+        linear-gradient(135deg, #08111f 0%, #101827 48%, #0b1220 100%);
+      line-height:1.45;
+    }
+    .wrap{max-width:1180px;margin:0 auto;padding:34px 20px 48px}
+    header{
+      display:grid;
+      grid-template-columns:1.35fr .65fr;
+      gap:22px;
+      align-items:stretch;
+      margin-bottom:22px;
+    }
+    .hero, .control, .card, .table-card, .note, .recommendation{
+      background:linear-gradient(180deg, rgba(255,255,255,.105), rgba(255,255,255,.055));
+      border:1px solid var(--line);
+      box-shadow:var(--card-shadow);
+      backdrop-filter: blur(18px);
+      border-radius:var(--radius);
+    }
+    .hero{padding:30px}
+    .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;margin-bottom:10px}
+    h1{font-size:clamp(2.1rem, 5vw, 4.25rem);line-height:.95;margin:0 0 16px;letter-spacing:-.06em}
+    .subtitle{font-size:1.08rem;color:#c8d3e6;margin:0;max-width:760px}
+    .mini-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .pill{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 12px;color:#dce7fb;font-weight:700;font-size:.88rem}
+    .control{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+    .control h2{font-size:1rem;margin:0 0 7px;color:#fff}
+    .control p{margin:0;color:var(--muted);font-size:.94rem}
+    .switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
+    .switch-label{font-weight:800;color:#fff;font-size:.98rem}
+    .switch{position:relative;width:62px;height:36px;flex:0 0 auto}
+    .switch input{opacity:0;width:0;height:0}
+    .slider{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,.16);border:1px solid var(--line);transition:.2s;border-radius:999px}
+    .slider:before{content:"";position:absolute;height:26px;width:26px;left:4px;top:4px;background:#fff;transition:.2s;border-radius:50%;box-shadow:0 8px 18px rgba(0,0,0,.26)}
+    input:checked + .slider{background:linear-gradient(135deg,var(--accent),var(--accent-2));}
+    input:checked + .slider:before{transform:translateX(26px)}
+    .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+    .card{padding:20px;min-height:162px;position:relative;overflow:hidden}
+    .card:after{content:"";position:absolute;right:-44px;top:-44px;width:120px;height:120px;border-radius:50%;background:rgba(125,211,252,.10)}
+    .card .label{color:var(--muted);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px}
+    .card .value{font-size:clamp(1.65rem, 3vw, 2.6rem);font-weight:900;letter-spacing:-.05em;margin-bottom:8px}
+    .card .detail{color:#c8d3e6;font-size:.93rem}
+    .recommendation{padding:22px;margin-bottom:18px;display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:center}
+    .rec-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--green-text);font-weight:900;padding:10px 14px;border-radius:999px;margin-bottom:12px}
+    .recommendation h2{margin:0 0 10px;font-size:1.55rem;letter-spacing:-.03em}
+    .recommendation p{margin:0;color:#d6e1f3}
+    .break-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .break-item{background:rgba(0,0,0,.20);border:1px solid var(--line);border-radius:18px;padding:14px}
+    .break-name{font-weight:900;margin-bottom:8px}
+    .break-number{font-size:1.65rem;font-weight:900;letter-spacing:-.04em;color:var(--accent)}
+    .break-caption{font-size:.82rem;color:var(--muted)}
+    .table-card{padding:0;overflow:hidden;margin-bottom:18px}
+    .table-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:end}
+    .table-head h2{margin:0;font-size:1.3rem;letter-spacing:-.03em}
+    .table-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:900px}
+    th,td{padding:13px 14px;text-align:right;border-bottom:1px solid rgba(255,255,255,.09);white-space:nowrap}
+    th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#111a2a;z-index:1}
+    th{font-size:.78rem;color:#dbe7fb;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.06)}
+    td{color:#eef4ff;font-weight:720}
+    td.muted{color:var(--muted);font-weight:700}
+    tr.group td{background:rgba(125,211,252,.10);color:#eaf7ff;font-weight:900}
+    tr.good td{background:rgba(187,247,208,.12)}
+    tr.pay td{background:rgba(251,207,232,.12)}
+    tr:last-child td{border-bottom:0}
+    .best-col{box-shadow:inset 0 0 0 9999px rgba(187,247,208,.08)}
+    .note{padding:18px 20px;color:#c8d3e6;font-size:.94rem}
+    .note strong{color:#fff}
+    .footer{margin-top:18px;color:var(--muted);font-size:.86rem;text-align:center}
+    .print-only{display:none}
+
+    @media (max-width:920px){
+      header,.recommendation{grid-template-columns:1fr}
+      .summary-grid{grid-template-columns:repeat(2,1fr)}
+      .break-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .wrap{padding:20px 12px 34px}
+      .hero,.control,.card,.recommendation,.note{border-radius:20px;padding:18px}
+      .summary-grid,.break-grid{grid-template-columns:1fr}
+      .table-head{align-items:start;flex-direction:column}
+    }
+
+    @media print{
+      @page{size:landscape;margin:.35in}
+      :root{--text:#111827;--muted:#4b5563;--line:#d1d5db;--panel:#fff;--panel-2:#fff}
+      body{background:white;color:#111827;font-size:11px}
+      .wrap{max-width:none;padding:0}
+      header{grid-template-columns:1fr;margin-bottom:10px}
+      .control{display:none}
+      .hero,.card,.table-card,.note,.recommendation{box-shadow:none;background:#fff;border:1px solid #d1d5db;border-radius:14px;break-inside:avoid}
+      .hero{padding:14px 16px}
+      .eyebrow{color:#0369a1}
+      h1{font-size:28px;margin-bottom:8px;letter-spacing:-.03em}
+      .subtitle,.detail,.recommendation p,.note{color:#374151}
+      .mini-meta{margin-top:10px;gap:6px}
+      .pill{color:#111827;border-color:#d1d5db;background:#f9fafb;padding:5px 8px;font-size:10px}
+      .summary-grid{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+      .card{padding:12px;min-height:auto}.card:after{display:none}.card .label{color:#4b5563}.card .value{font-size:22px}
+      .recommendation{grid-template-columns:.8fr 1.2fr;padding:12px;margin-bottom:10px;gap:10px}
+      .rec-badge{background:#dcfce7;color:#14532d;padding:5px 8px;margin-bottom:6px}.recommendation h2{font-size:16px;margin-bottom:4px}
+      .break-grid{grid-template-columns:repeat(4,1fr);gap:6px}.break-item{background:#f9fafb;border-color:#d1d5db;padding:8px;border-radius:10px}.break-number{font-size:18px;color:#0369a1}
+      .table-head{padding:10px 12px}.table-head h2{font-size:15px}.table-head p{font-size:10px;color:#4b5563}
+      table{min-width:0;font-size:9.5px}th,td{padding:5px 6px;color:#111827;border-color:#e5e7eb}th:first-child,td:first-child{background:#fff}.group td{background:#eff6ff!important}.good td{background:#f0fdf4!important}.pay td{background:#fdf2f8!important}.best-col{box-shadow:none;background:#f0fdf4!important}.footer{display:none}.screen-only{display:none!important}.print-only{display:block}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <section class="hero">
+        <div class="eyebrow">Typhoon Lagoon comparison</div>
+        <h1>One day tickets vs annual passes</h1>
+        <p class="subtitle">A simple cost view for Jenny and Chris using the prices provided. The annual pass options already include the water park add-on.</p>
+        <div class="mini-meta">
+          <span class="pill" id="familyPill">2 adults + 1 paid child + toddler free</span>
+          <span class="pill">Florida resident pricing</span>
+          <span class="pill">Tax included at 6.5%</span>
+          <span class="pill">Paycheck split: twice monthly</span>
+        </div>
+      </section>
+      <aside class="control screen-only">
+        <div>
+          <h2>Family size toggle</h2>
+          <p>Turn this on if the second child is age 3 or older and needs a paid child ticket or pass.</p>
+        </div>
+        <div class="switch-row">
+          <span class="switch-label">Second child pays</span>
+          <label class="switch" aria-label="Toggle second child pays">
+            <input id="childToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </aside>
+    </header>
+
+    <section class="summary-grid" aria-label="Summary cards">
+      <article class="card">
+        <div class="label">Best one-day value</div>
+        <div class="value" id="bestOneDay">$0</div>
+        <div class="detail" id="bestOneDayDetail">Water Park Ticket w/ Blockout Dates</div>
+      </article>
+      <article class="card">
+        <div class="label">Regular ticket total</div>
+        <div class="value" id="regularTotal">$0</div>
+        <div class="detail">Use this if the blockout ticket dates do not work.</div>
+      </article>
+      <article class="card">
+        <div class="label">Cheapest annual pass</div>
+        <div class="value" id="cheapestPass">$0</div>
+        <div class="detail" id="cheapestPassDetail">Pixie annual pass family total</div>
+      </article>
+      <article class="card">
+        <div class="label">Pixie monthly split</div>
+        <div class="value" id="pixiePaycheck">$0</div>
+        <div class="detail">Per adult, per paycheck after the down payment.</div>
+      </article>
+    </section>
+
+    <section class="recommendation">
+      <div>
+        <div class="rec-badge">Recommended for one visit</div>
+        <h2 id="recommendTitle">Choose the Water Park Ticket w/ Blockout Dates if the dates work.</h2>
+        <p id="recommendText">It is the lowest total for a single Typhoon Lagoon day. If the blockout dates are a problem, use the regular water park ticket instead.</p>
+      </div>
+      <div>
+        <div class="break-grid" id="breakGrid"></div>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-head">
+        <div>
+          <h2>Full comparison</h2>
+          <p>Rows are labeled to separate due-today costs from monthly payment-plan costs.</p>
+        </div>
+        <div class="pill" id="scenarioPill">Scenario: toddler free</div>
+      </div>
+      <div class="table-wrap">
+        <table id="compareTable" aria-label="Cost comparison table"></table>
+      </div>
+    </section>
+
+    <section class="note">
+      <strong>How to read this:</strong> The one-day ticket options are paid in full. The annual pass options show the family total, the down payment from your table, and the monthly amount from your table. The two adult/paycheck rows split the household cost between Jenny and Chris, then split that amount across two paychecks per month. Break-even counts compare annual pass totals against buying the same one-day water park tickets repeatedly for the same household size. This does not assign extra value to theme park access, discounts, parking, or other pass benefits. When the second child toggle is on, annual pass down/monthly amounts are scaled from the provided three-person numbers.
+    </section>
+
+    <div class="footer">Built as a static page. Save this file as index.html and publish it with GitHub Pages.</div>
+  </main>
+
+  <script>
+    const TAX = 0.065;
+    const adultCount = 2;
+    const basePaidChildren = 1;
+    const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+
+    const options = [
+      { key:'waterReg', name:'Regular Water Park Ticket', type:'ticket', adult:78, child:68, note:'1-day water park ticket' },
+      { key:'waterBlock', name:'Water Park Ticket w/ Blockout Dates', type:'ticket', adult:68, child:58, note:'1-day water park ticket with blockout dates' },
+      { key:'pixie', name:'Pixie Pass + Water Parks', type:'pass', perPerson:598, down3:249.97, month3:150.97, note:'Annual pass with water park add-on' },
+      { key:'pirate', name:'Pirate Pass + Water Parks', type:'pass', perPerson:978, down3:359.39, month3:260.39, note:'Annual pass with water park add-on' },
+      { key:'sorcerer', name:'Sorcerer Pass + Water Parks', type:'pass', perPerson:1208, down3:420.63, month3:321.63, note:'Annual pass with water park add-on' },
+      { key:'incredi', name:'Incredi-Pass + Water Parks', type:'pass', perPerson:1738, down3:561.74, month3:462.74, note:'Annual pass with water park add-on' }
+    ];
+
+    function round2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+    function money(n){ return dollars.format(round2(n)); }
+    function beatVisits(passTotal, ticketTotal){ return Math.floor(passTotal / ticketTotal) + 1; }
+    function scenarioData(secondChildPays){
+      const paidChildren = basePaidChildren + (secondChildPays ? 1 : 0);
+      const payingPeople = adultCount + paidChildren;
+      return options.map(o => {
+        let subtotal, tax, total, down, month;
+        if(o.type === 'ticket'){
+          subtotal = adultCount * o.adult + paidChildren * o.child;
+          tax = subtotal * TAX;
+          total = subtotal + tax;
+          down = total;
+          month = 0;
+        } else {
+          subtotal = payingPeople * o.perPerson;
+          tax = subtotal * TAX;
+          total = subtotal + tax;
+          down = o.down3 * (payingPeople / 3);
+          month = o.month3 * (payingPeople / 3);
+        }
+        return {...o, paidChildren, payingPeople, subtotal:round2(subtotal), tax:round2(tax), total:round2(total), down:round2(down), month:round2(month)};
+      });
+    }
+
+    function render(secondChildPays){
+      const data = scenarioData(secondChildPays);
+      const byKey = Object.fromEntries(data.map(d => [d.key, d]));
+      const paidChildren = basePaidChildren + (secondChildPays ? 1 : 0);
+      const familyText = secondChildPays ? '2 adults + 2 paid children' : '2 adults + 1 paid child + toddler free';
+      document.getElementById('familyPill').textContent = familyText;
+      document.getElementById('scenarioPill').textContent = 'Scenario: ' + (secondChildPays ? 'second child pays' : 'toddler free');
+      document.getElementById('bestOneDay').textContent = money(byKey.waterBlock.total);
+      document.getElementById('bestOneDayDetail').textContent = 'Water Park Ticket w/ Blockout Dates total for ' + familyText;
+      document.getElementById('regularTotal').textContent = money(byKey.waterReg.total);
+      document.getElementById('cheapestPass').textContent = money(byKey.pixie.total);
+      document.getElementById('pixiePaycheck').textContent = money(byKey.pixie.month / adultCount / 2);
+      document.getElementById('recommendTitle').textContent = 'Choose the Water Park Ticket w/ Blockout Dates if the dates work.';
+      document.getElementById('recommendText').textContent = `For ${familyText}, Water Park Ticket w/ Blockout Dates is ${money(byKey.waterBlock.total)} total. Regular water park tickets are ${money(byKey.waterReg.total)}. Annual passes start making financial sense only if they expect several repeat Disney visits or value the pass benefits beyond Typhoon Lagoon.`;
+
+      const breaks = ['pixie','pirate','sorcerer','incredi'].map(k => {
+        const o = byKey[k];
+        const block = beatVisits(o.total, byKey.waterBlock.total);
+        const reg = beatVisits(o.total, byKey.waterReg.total);
+        return `<div class="break-item"><div class="break-name">${o.name}</div><div class="break-number">${block}</div><div class="break-caption">visits to beat Water Park Ticket w/ Blockout Dates<br>${reg} visits to beat Regular Water Park Ticket</div></div>`;
+      }).join('');
+      document.getElementById('breakGrid').innerHTML = breaks;
+
+      const rows = [
+        {label:'Adult price', cls:'', get:o => o.type === 'ticket' ? money(o.adult) : money(o.perPerson)},
+        {label:'Child price', cls:'', get:o => o.type === 'ticket' ? money(o.child) : money(o.perPerson)},
+        {label:'Adults', cls:'muted', get:o => adultCount},
+        {label:'Paid children', cls:'muted', get:o => paidChildren},
+        {label:'Subtotal', cls:'', get:o => money(o.subtotal)},
+        {label:'Tax', cls:'', get:o => money(o.tax)},
+        {label:'Family total', cls:'group', get:o => money(o.total)},
+        {label:'Due today / down payment', cls:'good', get:o => money(o.down)},
+        {label:'Monthly payment', cls:'pay', get:o => o.month ? money(o.month) : 'Paid in full'},
+        {label:'Due today per adult', cls:'good', get:o => money(o.down / adultCount)},
+        {label:'Due today per adult paycheck', cls:'good', get:o => money(o.down / adultCount / 2)},
+        {label:'Monthly per adult', cls:'pay', get:o => o.month ? money(o.month / adultCount) : 'N/A'},
+        {label:'Monthly per adult paycheck', cls:'pay', get:o => o.month ? money(o.month / adultCount / 2) : 'N/A'},
+        {label:'Break-even vs Water Park Ticket w/ Blockout Dates', cls:'', get:o => o.type === 'pass' ? beatVisits(o.total, byKey.waterBlock.total) + ' visits' : 'Baseline'},
+        {label:'Break-even vs Regular Water Park Ticket', cls:'', get:o => o.type === 'pass' ? beatVisits(o.total, byKey.waterReg.total) + ' visits' : 'Baseline'},
+      ];
+      let html = '<thead><tr><th>Cost item</th>' + data.map(o => `<th class="${o.key==='waterBlock'?'best-col':''}">${o.name}</th>`).join('') + '</tr></thead><tbody>';
+      rows.forEach(r => {
+        html += `<tr class="${r.cls}"><td>${r.label}</td>` + data.map(o => `<td class="${o.key==='waterBlock'?'best-col':''}">${r.get(o)}</td>`).join('') + '</tr>';
+      });
+      html += '</tbody>';
+      document.getElementById('compareTable').innerHTML = html;
+    }
+
+    const toggle = document.getElementById('childToggle');
+    const url = new URL(window.location.href);
+    const startSecondChildPays = url.searchParams.get('secondChild') === '1';
+    toggle.checked = startSecondChildPays;
+    render(startSecondChildPays);
+    toggle.addEventListener('change', e => render(e.target.checked));
+  </script>
+</body>
+</html>
