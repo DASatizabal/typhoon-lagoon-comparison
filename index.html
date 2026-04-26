@@ -116,6 +116,29 @@
     .note strong{color:#fff}
     .footer{margin-top:18px;color:var(--muted);font-size:.86rem;text-align:center}
     .print-only{display:none}
+    .mobile-cards{display:none}
+    .mobile-cards-head{margin-bottom:14px}
+    .mobile-cards-head h2{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.03em}
+    .mobile-cards-head p{margin:0;color:var(--muted);font-size:.9rem}
+    .mobile-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .mobile-tab{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:#dce7fb;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit;transition:background .15s,color .15s,border-color .15s}
+    .mobile-tab:hover{background:rgba(255,255,255,.14)}
+    .mobile-tab.best:not(.active){border-color:rgba(187,247,208,.55)}
+    .mobile-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0c1c2e;border-color:transparent}
+    .mobile-card{display:none;background:linear-gradient(180deg, rgba(255,255,255,.105), rgba(255,255,255,.055));border:1px solid var(--line);box-shadow:var(--card-shadow);backdrop-filter:blur(18px);border-radius:var(--radius);padding:18px}
+    .mobile-card.active{display:block}
+    .mobile-card.best{border-color:rgba(187,247,208,.55);box-shadow:0 0 0 2px rgba(187,247,208,.20), var(--card-shadow)}
+    .mobile-card-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+    .mobile-card-name{margin:0;font-size:1.05rem;font-weight:900;letter-spacing:-.02em}
+    .mobile-best-badge{background:var(--green);color:var(--green-text);font-weight:900;font-size:.7rem;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+    .mobile-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+    .mobile-row-label{color:#c8d3e6;font-size:.86rem;line-height:1.3}
+    .mobile-row-value{font-weight:800;text-align:right;white-space:nowrap;color:#eef4ff}
+    .mobile-row.muted .mobile-row-value{color:var(--muted);font-weight:700}
+    .mobile-row.group{background:rgba(125,211,252,.12);margin:6px -10px;padding:10px;border-radius:10px;border-top:0}
+    .mobile-row.group .mobile-row-label,.mobile-row.group .mobile-row-value{color:#eaf7ff;font-weight:900;font-size:.95rem}
+    .mobile-row.good{background:rgba(187,247,208,.12);margin:6px -10px;padding:9px 10px;border-radius:8px;border-top:0}
+    .mobile-row.pay{background:rgba(251,207,232,.12);margin:6px -10px;padding:9px 10px;border-radius:8px;border-top:0}
 
     @media (max-width:920px){
       header,.recommendation{grid-template-columns:1fr}
@@ -123,11 +146,16 @@
       .break-grid{grid-template-columns:repeat(2,1fr)}
       .pass-summary-grid{grid-template-columns:repeat(2,1fr)}
     }
+    @media (max-width:720px){
+      .table-card{display:none}
+      .mobile-cards{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+    }
     @media (max-width:560px){
       .wrap{padding:20px 12px 34px}
       .hero,.control,.card,.recommendation,.note,.pass-summary{border-radius:20px;padding:18px}
       .summary-grid,.break-grid,.pass-summary-grid{grid-template-columns:1fr}
       .table-head{align-items:start;flex-direction:column}
+      .mobile-card{padding:16px;border-radius:18px}
     }
 
     @media print{
@@ -246,11 +274,12 @@
       </div>
     </section>
 
+    <section class="mobile-cards" id="mobileCards" aria-label="Cost comparison (mobile)"></section>
+
     <section class="note">
       <strong>How to read this:</strong> The one-day ticket options are paid in full. The annual pass options show the family total, the down payment from your table, and the monthly amount from your table. The two adult/paycheck rows split the household cost between Jenny and Chris, then split that amount across two paychecks per month. Break-even counts compare annual pass totals against buying the same one-day water park tickets repeatedly for the same household size. This does not assign extra value to theme park access, discounts, parking, or other pass benefits. Annual pass down/monthly amounts are scaled from the provided three-person numbers.
     </section>
 
-    <div class="footer">Built as a static page. Save this file as index.html and publish it with GitHub Pages.</div>
   </main>
 
   <script>
@@ -266,12 +295,12 @@
     const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
 
     const options = [
-      { key:'waterReg', name:'Regular Water Park Ticket', type:'ticket', adult:78, child:68, note:'1-day water park ticket' },
-      { key:'waterBlock', name:'Water Park Ticket w/ Blockout Dates', type:'ticket', adult:68, child:58, note:'1-day water park ticket with blockout dates' },
-      { key:'pixie', name:'Pixie Pass + Water Parks', type:'pass', perPerson:598, basePerPerson:489, down3:249.97, month3:150.97, note:'Annual pass with water park add-on' },
-      { key:'pirate', name:'Pirate Pass + Water Parks', type:'pass', perPerson:978, basePerPerson:869, down3:359.39, month3:260.39, note:'Annual pass with water park add-on' },
-      { key:'sorcerer', name:'Sorcerer Pass + Water Parks', type:'pass', perPerson:1208, basePerPerson:1099, down3:420.63, month3:321.63, note:'Annual pass with water park add-on' },
-      { key:'incredi', name:'Incredi-Pass + Water Parks', type:'pass', perPerson:1738, basePerPerson:1629, down3:561.74, month3:462.74, note:'Annual pass with water park add-on' }
+      { key:'waterReg', short:'Regular', name:'Regular Water Park Ticket', type:'ticket', adult:78, child:68, note:'1-day water park ticket' },
+      { key:'waterBlock', short:'Blockout', name:'Water Park Ticket w/ Blockout Dates', type:'ticket', adult:68, child:58, note:'1-day water park ticket with blockout dates' },
+      { key:'pixie', short:'Pixie', name:'Pixie Pass + Water Parks', type:'pass', perPerson:598, basePerPerson:489, down3:249.97, month3:150.97, note:'Annual pass with water park add-on' },
+      { key:'pirate', short:'Pirate', name:'Pirate Pass + Water Parks', type:'pass', perPerson:978, basePerPerson:869, down3:359.39, month3:260.39, note:'Annual pass with water park add-on' },
+      { key:'sorcerer', short:'Sorcerer', name:'Sorcerer Pass + Water Parks', type:'pass', perPerson:1208, basePerPerson:1099, down3:420.63, month3:321.63, note:'Annual pass with water park add-on' },
+      { key:'incredi', short:'Incredi', name:'Incredi-Pass + Water Parks', type:'pass', perPerson:1738, basePerPerson:1629, down3:561.74, month3:462.74, note:'Annual pass with water park add-on' }
     ];
 
     function round2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
@@ -366,9 +395,40 @@
       });
       html += '</tbody>';
       document.getElementById('compareTable').innerHTML = html;
+
+      const defaultKey = 'waterBlock';
+      const tabsHtml = data.map(o => {
+        const isBest = o.key === 'waterBlock';
+        const isActive = o.key === defaultKey;
+        return `<button type="button" class="mobile-tab${isBest ? ' best' : ''}${isActive ? ' active' : ''}" data-key="${o.key}">${o.short}</button>`;
+      }).join('');
+      const cardsHtml = data.map(o => {
+        const isBest = o.key === 'waterBlock';
+        const isActive = o.key === defaultKey;
+        const rowHtml = rows.map(r =>
+          `<div class="mobile-row ${r.cls}"><span class="mobile-row-label">${r.label}</span><span class="mobile-row-value">${r.get(o)}</span></div>`
+        ).join('');
+        return `<article class="mobile-card${isBest ? ' best' : ''}${isActive ? ' active' : ''}" data-key="${o.key}">
+          <div class="mobile-card-header">
+            <h3 class="mobile-card-name">${o.name}</h3>
+            ${isBest ? '<span class="mobile-best-badge">Best one-day value</span>' : ''}
+          </div>
+          ${rowHtml}
+        </article>`;
+      }).join('');
+      document.getElementById('mobileCards').innerHTML =
+        `<div class="mobile-tabs" role="tablist">${tabsHtml}</div>${cardsHtml}`;
     }
 
     render();
+
+    document.getElementById('mobileCards').addEventListener('click', e => {
+      const tab = e.target.closest('.mobile-tab');
+      if(!tab) return;
+      const key = tab.dataset.key;
+      document.querySelectorAll('#mobileCards .mobile-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('#mobileCards .mobile-card').forEach(c => c.classList.toggle('active', c.dataset.key === key));
+    });
   </script>
 </body>
 </html>
