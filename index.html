@@ -38,7 +38,7 @@
     .wrap{max-width:1180px;margin:0 auto;padding:34px 20px 48px}
     header{
       display:grid;
-      grid-template-columns:1.35fr .65fr;
+      grid-template-columns:1fr;
       gap:22px;
       align-items:stretch;
       margin-bottom:22px;
@@ -82,16 +82,30 @@
     .break-name{font-weight:900;margin-bottom:8px}
     .break-number{font-size:1.65rem;font-weight:900;letter-spacing:-.04em;color:var(--accent)}
     .break-caption{font-size:.82rem;color:var(--muted)}
+    .pass-summary{padding:22px;margin-bottom:18px;background:linear-gradient(180deg, rgba(255,255,255,.105), rgba(255,255,255,.055));border:1px solid var(--line);box-shadow:var(--card-shadow);backdrop-filter:blur(18px);border-radius:var(--radius)}
+    .pass-summary-head{margin-bottom:14px}
+    .pass-summary-head h2{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.03em}
+    .pass-summary-head p{margin:0;color:var(--muted);font-size:.92rem}
+    .pass-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .pass-card{background:rgba(0,0,0,.20);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .pass-card-name{font-weight:900;font-size:1rem}
+    .pass-card-access{color:#dbe7fb;font-size:.88rem;line-height:1.4;flex:1}
+    .pass-card-tag{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+    .tag-restrict{background:var(--pink);color:var(--pink-text)}
+    .tag-medium{background:var(--yellow);color:var(--yellow-text)}
+    .tag-light{background:rgba(125,211,252,.55);color:#0c2541}
+    .tag-open{background:var(--green);color:var(--green-text)}
     .table-card{padding:0;overflow:hidden;margin-bottom:18px}
     .table-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:end}
     .table-head h2{margin:0;font-size:1.3rem;letter-spacing:-.03em}
     .table-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
     .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;min-width:900px}
-    th,td{padding:13px 14px;text-align:right;border-bottom:1px solid rgba(255,255,255,.09);white-space:nowrap}
-    th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#111a2a;z-index:1}
-    th{font-size:.78rem;color:#dbe7fb;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.06)}
-    td{color:#eef4ff;font-weight:720}
+    table{width:100%;border-collapse:collapse;min-width:900px;table-layout:fixed}
+    th,td{padding:13px 14px;text-align:right;border-bottom:1px solid rgba(255,255,255,.09)}
+    th{white-space:normal;word-wrap:break-word;line-height:1.25;font-size:.78rem;color:#dbe7fb;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.06)}
+    td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eef4ff;font-weight:720}
+    th:first-child,td:first-child{width:220px;text-align:left;position:sticky;left:0;background:#111a2a;z-index:1;white-space:normal;word-wrap:break-word;overflow:visible;text-overflow:clip;line-height:1.3}
+    th:not(:first-child),td:not(:first-child){width:calc((100% - 220px) / 6)}
     td.muted{color:var(--muted);font-weight:700}
     tr.group td{background:rgba(125,211,252,.10);color:#eaf7ff;font-weight:900}
     tr.good td{background:rgba(187,247,208,.12)}
@@ -107,11 +121,12 @@
       header,.recommendation{grid-template-columns:1fr}
       .summary-grid{grid-template-columns:repeat(2,1fr)}
       .break-grid{grid-template-columns:repeat(2,1fr)}
+      .pass-summary-grid{grid-template-columns:repeat(2,1fr)}
     }
     @media (max-width:560px){
       .wrap{padding:20px 12px 34px}
-      .hero,.control,.card,.recommendation,.note{border-radius:20px;padding:18px}
-      .summary-grid,.break-grid{grid-template-columns:1fr}
+      .hero,.control,.card,.recommendation,.note,.pass-summary{border-radius:20px;padding:18px}
+      .summary-grid,.break-grid,.pass-summary-grid{grid-template-columns:1fr}
       .table-head{align-items:start;flex-direction:column}
     }
 
@@ -147,25 +162,12 @@
         <h1>One day tickets vs annual passes</h1>
         <p class="subtitle">A simple cost view for Jenny and Chris using the prices provided. The annual pass options already include the water park add-on.</p>
         <div class="mini-meta">
-          <span class="pill" id="familyPill">2 adults + 1 paid child + toddler free</span>
+          <span class="pill" id="familyPill">2 adults + 2 paid children</span>
           <span class="pill">Florida resident pricing</span>
           <span class="pill">Tax included at 6.5%</span>
           <span class="pill">Paycheck split: twice monthly</span>
         </div>
       </section>
-      <aside class="control screen-only">
-        <div>
-          <h2>Family size toggle</h2>
-          <p>Turn this on if the second child is age 3 or older and needs a paid child ticket or pass.</p>
-        </div>
-        <div class="switch-row">
-          <span class="switch-label">Second child pays</span>
-          <label class="switch" aria-label="Toggle second child pays">
-            <input id="childToggle" type="checkbox" />
-            <span class="slider"></span>
-          </label>
-        </div>
-      </aside>
     </header>
 
     <section class="summary-grid" aria-label="Summary cards">
@@ -202,13 +204,42 @@
       </div>
     </section>
 
+    <section class="pass-summary">
+      <div class="pass-summary-head">
+        <h2>Pass differences at a glance</h2>
+        <p>Cost differences mostly reflect how many days each pass lets you in. Higher tiers unlock more dates.</p>
+      </div>
+      <div class="pass-summary-grid">
+        <div class="pass-card">
+          <div class="pass-card-name">Pixie Pass</div>
+          <div class="pass-card-access">Weekdays only (Mon–Fri), and only on non-holidays.</div>
+          <span class="pass-card-tag tag-restrict">Most blockouts</span>
+        </div>
+        <div class="pass-card">
+          <div class="pass-card-name">Pirate Pass</div>
+          <div class="pass-card-access">Most days of the year, but most major holidays are blocked.</div>
+          <span class="pass-card-tag tag-medium">Some blockouts</span>
+        </div>
+        <div class="pass-card">
+          <div class="pass-card-name">Sorcerer Pass</div>
+          <div class="pass-card-access">Almost all year — only Thanksgiving, Christmas, and New Year's weeks are blocked.</div>
+          <span class="pass-card-tag tag-light">Few blockouts</span>
+        </div>
+        <div class="pass-card">
+          <div class="pass-card-name">Incredi-Pass</div>
+          <div class="pass-card-access">No blockout dates. Full access every day of the year.</div>
+          <span class="pass-card-tag tag-open">No blockouts</span>
+        </div>
+      </div>
+    </section>
+
     <section class="table-card">
       <div class="table-head">
         <div>
           <h2>Full comparison</h2>
           <p>Rows are labeled to separate due-today costs from monthly payment-plan costs.</p>
         </div>
-        <div class="pill" id="scenarioPill">Scenario: toddler free</div>
+        <div class="pill" id="scenarioPill">Scenario: 2 adults + 2 paid children</div>
       </div>
       <div class="table-wrap">
         <table id="compareTable" aria-label="Cost comparison table"></table>
@@ -216,7 +247,7 @@
     </section>
 
     <section class="note">
-      <strong>How to read this:</strong> The one-day ticket options are paid in full. The annual pass options show the family total, the down payment from your table, and the monthly amount from your table. The two adult/paycheck rows split the household cost between Jenny and Chris, then split that amount across two paychecks per month. Break-even counts compare annual pass totals against buying the same one-day water park tickets repeatedly for the same household size. This does not assign extra value to theme park access, discounts, parking, or other pass benefits. When the second child toggle is on, annual pass down/monthly amounts are scaled from the provided three-person numbers.
+      <strong>How to read this:</strong> The one-day ticket options are paid in full. The annual pass options show the family total, the down payment from your table, and the monthly amount from your table. The two adult/paycheck rows split the household cost between Jenny and Chris, then split that amount across two paychecks per month. Break-even counts compare annual pass totals against buying the same one-day water park tickets repeatedly for the same household size. This does not assign extra value to theme park access, discounts, parking, or other pass benefits. Annual pass down/monthly amounts are scaled from the provided three-person numbers.
     </section>
 
     <div class="footer">Built as a static page. Save this file as index.html and publish it with GitHub Pages.</div>
@@ -225,24 +256,43 @@
   <script>
     const TAX = 0.065;
     const adultCount = 2;
-    const basePaidChildren = 1;
+    const paidChildren = 2;
+    const payingPeople = adultCount + paidChildren;
+    const familyText = '2 adults + 2 paid children';
+    // Average 1-day, 1-park Disney World ticket. 2026 range is $119–$209 adult;
+    // child is $5 less per Disney's standard structure.
+    const THEME_ADULT = 159;
+    const THEME_CHILD = 154;
     const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
 
     const options = [
       { key:'waterReg', name:'Regular Water Park Ticket', type:'ticket', adult:78, child:68, note:'1-day water park ticket' },
       { key:'waterBlock', name:'Water Park Ticket w/ Blockout Dates', type:'ticket', adult:68, child:58, note:'1-day water park ticket with blockout dates' },
-      { key:'pixie', name:'Pixie Pass + Water Parks', type:'pass', perPerson:598, down3:249.97, month3:150.97, note:'Annual pass with water park add-on' },
-      { key:'pirate', name:'Pirate Pass + Water Parks', type:'pass', perPerson:978, down3:359.39, month3:260.39, note:'Annual pass with water park add-on' },
-      { key:'sorcerer', name:'Sorcerer Pass + Water Parks', type:'pass', perPerson:1208, down3:420.63, month3:321.63, note:'Annual pass with water park add-on' },
-      { key:'incredi', name:'Incredi-Pass + Water Parks', type:'pass', perPerson:1738, down3:561.74, month3:462.74, note:'Annual pass with water park add-on' }
+      { key:'pixie', name:'Pixie Pass + Water Parks', type:'pass', perPerson:598, basePerPerson:489, down3:249.97, month3:150.97, note:'Annual pass with water park add-on' },
+      { key:'pirate', name:'Pirate Pass + Water Parks', type:'pass', perPerson:978, basePerPerson:869, down3:359.39, month3:260.39, note:'Annual pass with water park add-on' },
+      { key:'sorcerer', name:'Sorcerer Pass + Water Parks', type:'pass', perPerson:1208, basePerPerson:1099, down3:420.63, month3:321.63, note:'Annual pass with water park add-on' },
+      { key:'incredi', name:'Incredi-Pass + Water Parks', type:'pass', perPerson:1738, basePerPerson:1629, down3:561.74, month3:462.74, note:'Annual pass with water park add-on' }
     ];
 
     function round2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
     function money(n){ return dollars.format(round2(n)); }
     function beatVisits(passTotal, ticketTotal){ return Math.floor(passTotal / ticketTotal) + 1; }
-    function scenarioData(secondChildPays){
-      const paidChildren = basePaidChildren + (secondChildPays ? 1 : 0);
-      const payingPeople = adultCount + paidChildren;
+    function addOnPerPerson(o){
+      return o.basePerPerson ? round2(o.perPerson - o.basePerPerson) : null;
+    }
+    function addOnBreakEven(passData, ticketData){
+      const addOn = addOnPerPerson(passData);
+      if(addOn == null) return null;
+      const householdAddOn = addOn * passData.payingPeople;
+      const householdTicket = adultCount * ticketData.adult
+                            + passData.paidChildren * ticketData.child;
+      return Math.ceil(householdAddOn / householdTicket);
+    }
+    function themeParkBreakEven(passData){
+      const householdTicket = (adultCount * THEME_ADULT + paidChildren * THEME_CHILD) * (1 + TAX);
+      return Math.ceil(passData.total / householdTicket);
+    }
+    function scenarioData(){
       return options.map(o => {
         let subtotal, tax, total, down, month;
         if(o.type === 'ticket'){
@@ -262,13 +312,11 @@
       });
     }
 
-    function render(secondChildPays){
-      const data = scenarioData(secondChildPays);
+    function render(){
+      const data = scenarioData();
       const byKey = Object.fromEntries(data.map(d => [d.key, d]));
-      const paidChildren = basePaidChildren + (secondChildPays ? 1 : 0);
-      const familyText = secondChildPays ? '2 adults + 2 paid children' : '2 adults + 1 paid child + toddler free';
       document.getElementById('familyPill').textContent = familyText;
-      document.getElementById('scenarioPill').textContent = 'Scenario: ' + (secondChildPays ? 'second child pays' : 'toddler free');
+      document.getElementById('scenarioPill').textContent = 'Scenario: ' + familyText;
       document.getElementById('bestOneDay').textContent = money(byKey.waterBlock.total);
       document.getElementById('bestOneDayDetail').textContent = 'Water Park Ticket w/ Blockout Dates total for ' + familyText;
       document.getElementById('regularTotal').textContent = money(byKey.waterReg.total);
@@ -279,9 +327,13 @@
 
       const breaks = ['pixie','pirate','sorcerer','incredi'].map(k => {
         const o = byKey[k];
-        const block = beatVisits(o.total, byKey.waterBlock.total);
-        const reg = beatVisits(o.total, byKey.waterReg.total);
-        return `<div class="break-item"><div class="break-name">${o.name}</div><div class="break-number">${block}</div><div class="break-caption">visits to beat Water Park Ticket w/ Blockout Dates<br>${reg} visits to beat Regular Water Park Ticket</div></div>`;
+        const addOnVisits = addOnBreakEven(o, byKey.waterBlock);
+        const themeVisits = themeParkBreakEven(o);
+        return `<div class="break-item">
+          <div class="break-name">${o.name}</div>
+          <div class="break-number">${addOnVisits}</div>
+          <div class="break-caption">water park visits to justify the $109/person add-on, ${themeVisits} visits to theme parks to justify entire pass cost</div>
+        </div>`;
       }).join('');
       document.getElementById('breakGrid').innerHTML = breaks;
 
@@ -299,6 +351,12 @@
         {label:'Due today per adult paycheck', cls:'good', get:o => money(o.down / adultCount / 2)},
         {label:'Monthly per adult', cls:'pay', get:o => o.month ? money(o.month / adultCount) : 'N/A'},
         {label:'Monthly per adult paycheck', cls:'pay', get:o => o.month ? money(o.month / adultCount / 2) : 'N/A'},
+        {label:'Add-on cost per person', cls:'',
+          get:o => o.type === 'pass' && o.basePerPerson
+            ? money(o.perPerson - o.basePerPerson) : 'N/A'},
+        {label:'Visits to justify add-on (vs blockout ticket)', cls:'',
+          get:o => o.type === 'pass'
+            ? addOnBreakEven(o, byKey.waterBlock) + ' visits' : 'Baseline'},
         {label:'Break-even vs Water Park Ticket w/ Blockout Dates', cls:'', get:o => o.type === 'pass' ? beatVisits(o.total, byKey.waterBlock.total) + ' visits' : 'Baseline'},
         {label:'Break-even vs Regular Water Park Ticket', cls:'', get:o => o.type === 'pass' ? beatVisits(o.total, byKey.waterReg.total) + ' visits' : 'Baseline'},
       ];
@@ -310,12 +368,7 @@
       document.getElementById('compareTable').innerHTML = html;
     }
 
-    const toggle = document.getElementById('childToggle');
-    const url = new URL(window.location.href);
-    const startSecondChildPays = url.searchParams.get('secondChild') === '1';
-    toggle.checked = startSecondChildPays;
-    render(startSecondChildPays);
-    toggle.addEventListener('change', e => render(e.target.checked));
+    render();
   </script>
 </body>
 </html>
